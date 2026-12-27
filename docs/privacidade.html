@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacidade — Quarteirão</title><style>body{font-family:sans-serif;max-width:640px;margin:24px auto;padding:0 16px;line-height:1.6}</style></head><body><h2>Política de privacidade do Quarteirão</h2>
+<p>Atualizada em 27/12/2026.</p>
+<p>O Quarteirão não pede cadastro, não mostra anúncios, não usa ferramentas de análise e o desenvolvedor não coleta nem guarda dados dos jogadores.</p>
+<h3>O que fica no seu aparelho</h3>
+<p>Suas opções de jogo e o nome que você digitar para o multiplayer. Para apagar, limpe os dados do aplicativo.</p>
+<h3>Mapas</h3>
+<p>Para montar a cidade, o jogo baixa dados de mapa do OpenFreeMap e, se ele falhar, de servidores Overpass (OpenStreetMap). Esses serviços recebem o seu endereço IP e a área escolhida. O jogo não lê o GPS nem a localização do aparelho.</p>
+<h3>Multiplayer (opcional)</h3>
+<p>Os outros jogadores da sala recebem o nome que você digitou e o que você faz na partida (posição no jogo, tiros, abates). Para conectar os aparelhos são usados o servidor do PeerJS e servidores STUN do Google e da Cloudflare. Na ligação direta, os jogadores da sala podem ver o endereço IP uns dos outros. Quando a ligação direta não funciona, as mensagens passam cifradas por servidores MQTT públicos (EMQX e HiveMQ), que recebem o seu endereço IP. O código da sala é a chave: passe-o só para quem você quer que entre. Nada é guardado pelo desenvolvedor.</p>
+<h3>Crianças</h3>
+<p>O jogo tem combate com armas e não é dirigido a menores de 13 anos.</p>
+<h3>Contato</h3>
+<p id="contato">[SEU E-MAIL DE CONTATO]</p>
+<script>fetch('contato.txt').then(r=>r.ok?r.text():'').then(t=>{if(t.trim())document.getElementById('contato').textContent=t.trim()}).catch(()=>{})</script></body></html>
