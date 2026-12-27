@@ -1,0 +1,56 @@
+# Compila o app Android na nuvem do GitHub. O resultado aparece em Actions > (execução) > Artifacts.
+name: Gerar app Android
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Montar o jogo
+        run: |
+          npm ci
+          node build.mjs
+      - name: Criar o projeto Android
+        run: |
+          npx cap add android
+          VERSION_CODE=${{ github.run_number }} node scripts/android-setup.mjs
+          npx cap sync android
+      - name: Compilar
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug bundleRelease
+      - name: Assinar e separar os arquivos
+        run: |
+          mkdir saida
+          cp android/app/build/outputs/apk/debug/app-debug.apk saida/quarteirao-teste.apk
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/envio.jks"
+            jarsigner -keystore "$RUNNER_TEMP/envio.jks" -storepass:env KEYSTORE_PASSWORD -sigalg SHA256withRSA -digestalg SHA-256 -signedjar saida/quarteirao-playstore.aab "$AAB" envio
+            jarsigner -verify saida/quarteirao-playstore.aab
+            rm "$RUNNER_TEMP/envio.jks"
+          else
+            cp "$AAB" saida/quarteirao-SEM-ASSINATURA.aab
+            echo "::warning::Sem os segredos KEYSTORE_BASE64 e KEYSTORE_PASSWORD o .aab não pode ser enviado à Play Store."
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: quarteirao-android-${{ github.run_number }}
+          path: saida/
