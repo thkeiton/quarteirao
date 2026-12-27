@@ -1,0 +1,9 @@
+{
+  "appId": "br.com.quarteirao.fps",
+  "appName": "Quarteirão",
+  "webDir": "www",
+  "backgroundColor": "#101418",
+  "plugins": {
+    "SystemBars": { "insetsHandling": "css", "hidden": true, "style": "DARK", "initialViewportFitValueHint": "cover" }
+  }
+}

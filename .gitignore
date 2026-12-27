@@ -1,0 +1,7 @@
+node_modules/
+android/
+saida/
+dist/
+www/
+test/*.png
+*.jks
