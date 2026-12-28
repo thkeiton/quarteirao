@@ -10,6 +10,23 @@
 6. **Celular:** tela deitada e cheia, tela sempre ligada, botão voltar, som pausa ao minimizar, aviso para deitar.
 7. **Menu:** o botão JOGAR aparece sem rolar; opções e multiplayer abrem com um toque.
 
+## Anúncios (Google AdMob)
+Só no app Android: um anúncio de tela cheia quando a partida termina, com pelo menos 1 minuto entre dois.
+Sair no meio da partida ou abrir o app não mostra anúncio. O site continua sem anúncios.
+Seus códigos ficam em `admob.json`.
+
+- **Mensagem de consentimento (obrigatória):** no AdMob, **Privacidade e mensagens > Regulamentações europeias >
+  Criar**, escolha o app, informe `https://thkeiton.github.io/quarteirao/privacidade.html` e **publique**.
+  Sem ela, o app da loja não pede anúncios.
+- **APK de teste** mostra anúncios de teste. O `.aab` mostra anúncios de verdade: **não clique nos seus**, e
+  cadastre os celulares da equipe em **AdMob > Configurações > Dispositivos de teste**. Clique próprio pode
+  bloquear a conta.
+- **Depois de publicar na loja:** vincule o app no AdMob à ficha da Play Store e aguarde a análise. Até lá
+  os anúncios podem ser limitados.
+- **app-ads.txt:** crie o repositório público `thkeiton.github.io` com o arquivo `app-ads.txt` contendo a linha
+  `google.com, pub-2265296181060939, DIRECT, f08c47fec0942fa0`, ligue o Pages nele e informe
+  `https://thkeiton.github.io` como site do desenvolvedor na Play Console.
+
 ## Publicar (use um computador para enviar os arquivos)
 
 ### 1. Colocar no GitHub
@@ -63,7 +80,7 @@ Se a execução ficar vermelha, abra o passo com o X, copie as últimas linhas e
 ## Para quem for programar
 `npm ci && node build.mjs` gera `dist/quarteirao.html`, `www/` (conteúdo do app) e `docs/` (site).
 Android local: Node 24, Java 21 e Android Studio; `npx cap add android && node scripts/android-setup.mjs`.
-Testes (Python com Playwright e Chrome): `run.py`, `v2.py`, `edge.py`, `mp.py`, `mobile.py` em `test/`.
+Testes (Python com Playwright e Chrome): `run.py`, `v2.py`, `edge.py`, `mp.py`, `mobile.py`, `ads.py` em `test/`.
 Arte da loja: `scripts/make-art.py` e `scripts/make-banner.py`.
 
 Créditos dos mapas: © contribuidores do OpenStreetMap · © OpenMapTiles · OpenFreeMap.

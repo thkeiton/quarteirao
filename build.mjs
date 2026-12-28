@@ -38,6 +38,8 @@ writeFileSync('dist/LICENCAS.txt', licenses);
 // site para o GitHub Pages e conteúdo do aplicativo
 mkdirSync('www', { recursive: true });
 writeFileSync('www/index.html', html);
+// anúncios de verdade no app da loja; o APK de teste troca este arquivo (scripts/android-setup.mjs)
+writeFileSync('www/anuncios.json', '{"teste":false}\n');
 const page = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacidade — Quarteirão</title><style>body{font-family:sans-serif;max-width:640px;margin:24px auto;padding:0 16px;line-height:1.6}</style></head><body>${privacy}</body></html>`;
 writeFileSync('www/privacidade.html', page);
 // docs/ é a pasta que o GitHub Pages publica; a página lê o e-mail na hora, sem precisar recompilar

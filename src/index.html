@@ -115,7 +115,7 @@ button:disabled{opacity:.45;cursor:default}
 #mpCode{text-transform:uppercase}
 .taps{display:none}
 .touch .keys{display:none}.touch .taps{display:inline}
-#privacyOpen{background:none;border:0;box-shadow:none;padding:6px 0;color:#9ec5ff;text-decoration:underline;font-size:12px}
+#privacyOpen,#adsOptions{background:none;border:0;box-shadow:none;padding:6px 0;color:#9ec5ff;text-decoration:underline;font-size:12px}
 #privacy{z-index:40;background:#000d}
 .doc{font-size:13px;line-height:1.6;user-select:text;-webkit-user-select:text}
 .doc h3{color:#ffb000;font-size:14px;margin-top:10px}
@@ -189,7 +189,7 @@ body{--sl:var(--safe-area-inset-left,env(safe-area-inset-left,0px));--sr:var(--s
     <div class="help"><span class="keys"><b>W A S D</b> andar · <b>mouse</b> mirar e atirar · <b>botão direito</b> luneta · <b>espaço</b> pular · <b>Shift</b> andar sem barulho · <b>C</b> agachar · <b>R</b> recarregar · <b>1 2 3 4</b> armas · <b>Q</b> arma anterior · <b>B</b> loja · <b>M</b> mapa · <b>Tab</b> placar · <b>P/Esc</b> pausa<br></span>
     <span class="taps">Arraste à esquerda para andar e à direita para mirar.<br></span>
     Mapas: © contribuidores do OpenStreetMap · © OpenMapTiles · OpenFreeMap<br>
-    <button type="button" id="privacyOpen">Política de privacidade</button></div>
+    <button type="button" id="privacyOpen">Política de privacidade</button> <button type="button" id="adsOptions" hidden>Opções de anúncios</button></div>
   </form>
 </div>
 
@@ -223,7 +223,7 @@ body{--sl:var(--safe-area-inset-left,env(safe-area-inset-left,0px));--sr:var(--s
 <div id="pause" class="screen" hidden><div class="panel" style="text-align:center;width:320px">
   <h2 id="pauseTitle">Pausado</h2><button class="big" id="resume">Continuar</button><button id="quit" style="margin-top:10px">Trocar de cidade</button></div></div>
 <div id="over" class="screen" hidden><div class="panel" style="text-align:center;width:420px">
-  <h2 id="overTitle"></h2><p id="overText" class="sub"></p><button class="big" id="again">Revanche neste mapa</button><button id="quit2" style="margin-top:10px">Escolher outra cidade</button></div></div>
+  <h2 id="overTitle"></h2><p id="overText" class="sub"></p><p id="adNote" class="sub" hidden>Anúncio a seguir…</p><button class="big" id="again">Revanche neste mapa</button><button id="quit2" style="margin-top:10px">Escolher outra cidade</button></div></div>
 
 <div id="rotate">Deite o celular para jogar</div>
 <div id="privacy" class="screen" hidden><div class="panel doc">/*__PRIVACY__*/<button class="big" id="privacyClose">Voltar</button></div></div>

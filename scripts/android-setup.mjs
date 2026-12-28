@@ -60,6 +60,14 @@ const code = Number(process.env.VERSION_CODE || 1);
 edit(app + 'build.gradle', /versionCode \d+/, `versionCode ${code}`);
 edit(app + 'build.gradle', /versionName "[^"]*"/, `versionName "1.0.${code}"`);
 
+// AdMob: código do app no manifesto, e anúncios de teste só na versão de depuração (o APK de teste)
+const admob = JSON.parse(readFileSync(root + 'admob.json'));
+edit(manifest, '</application>', `    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${admob.appId}" />\n    </application>`);
+mkdirSync(app + 'src/debug/assets/public', { recursive: true });
+writeFileSync(app + 'src/debug/assets/public/anuncios.json', '{"teste":true}\n');
+// o SDK de anúncios é grande: mais memória para o Gradle não falhar
+edit(root + 'android/gradle.properties', /-Xmx\d+[mg]/, '-Xmx3072m');
+
 // ícones
 const art = root + 'resources/';
 for (const dir of readdirSync(res).filter(d => /^mipmap-.*dpi$/.test(d) && !d.includes('anydpi')))

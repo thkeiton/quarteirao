@@ -7,6 +7,7 @@ import { WEAPONS, MUZZLE, viewModel } from './weapons.js';
 import { makeBody, thinkBot, EYE, DIFF } from './actors.js';
 import { sound, initAudio, suspendAudio, resumeAudio } from './audio.js';
 import { online } from './online.js';
+import { ads } from './ads.js';
 import { goFullscreen, keepAwake, onBack, isTouch } from './native.js';
 import { loadMap, trainingMap } from './map.js';
 import { initUI, ui, hud, drawRadar, drawFullMap, makeMapImage } from './ui.js';
@@ -417,6 +418,11 @@ function endRound(team, why) {
 function matchOver() {
   game.phase = 'over'; document.exitPointerLock?.();
   ui.over(game.score, game.player);
+  ads.matchEnd(lockOver);
+}
+function lockOver(v) {
+  $('again').disabled = $('quit2').disabled = v;
+  $('adNote').hidden = !v;
 }
 
 function updateRound(dt) {
@@ -479,6 +485,7 @@ function enterMatch(title) {
 
 function setup(world, source) {
   const o = game.options;
+  ads.cancel();
   dropBackdrop();
   disposeScene(scene);
   setRatio(Math.min(devicePixelRatio, PIXELS[o.gfx] || 1.5));
@@ -698,6 +705,7 @@ requestAnimationFrame(loop);
 setTimeout(makeBackdrop, 60);
 
 function quit() {
+  ads.cancel();
   online.leave();
   game.running = false; game.phase = 'menu'; document.exitPointerLock?.();
   stopTicker(); keepAwake(false);
@@ -756,7 +764,7 @@ document.addEventListener('visibilitychange', () => {
 function back() {
   if (!$('privacy').hidden) { $('privacy').hidden = true; return true; }
   if (game.running) {
-    if (game.phase === 'over') quit();
+    if (game.phase === 'over') { if (!ads.pending) quit(); } // espera o anúncio
     else if (hud.mapOpen()) hud.map(false);
     else if (hud.shopOpen() && !game.paused) hud.shop(false);
     else setPaused(!game.paused);
@@ -767,6 +775,10 @@ function back() {
 }
 const $ = id => document.getElementById(id);
 onBack(back);
+ads.init({
+  suspend: suspendAudio, resume: () => { if (!document.hidden) resumeAudio(); },
+  privacy: v => { $('adsOptions').hidden = !v; },
+});
 
 // usado pelos testes automatizados
 window.__game = { game, input, keys, step, DIFF, buy, equip,

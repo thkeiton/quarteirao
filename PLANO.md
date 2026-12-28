@@ -24,3 +24,11 @@
 - App com Capacitor 9; pasta android/ é gerada na nuvem (scripts/android-setup.mjs + GitHub Actions).
 - appId br.com.quarteirao.fps. Chave de envio fora do repositório.
 - Pendente: compilar no GitHub, testar em celulares reais, publicar.
+
+## Anúncios (27/12/2026)
+- AdMob, só no app Android: anúncio intersticial no fim da partida, depois de 1,5 s de placar, com os botões travados
+  até fechar; intervalo mínimo de 60 s; nunca ao abrir o app, ao sair ou no meio da partida (`src/ads.js`).
+- Consentimento pela plataforma do Google (UMP) e botão "Opções de anúncios" onde for exigido.
+- APK de teste com anúncios de teste; pacote da loja com anúncios reais (sem mexer no fluxo do GitHub).
+- Multiplayer: na tela final, a tolerância sem sinal sobe para 3 minutos, para ninguém cair durante o anúncio.
+- Conferido com AdMob simulado (`test/ads.py`, 24 verificações). Falta compilar no GitHub e testar no celular.

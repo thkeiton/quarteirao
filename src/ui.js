@@ -1,5 +1,6 @@
 import { WEAPONS } from './weapons.js';
 import CITIES from 'virtual:cities';
+import { ads } from './ads.js';
 
 const $ = id => document.getElementById(id);
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -94,6 +95,7 @@ export function initUI(a) {
   $('quit').onclick = $('quit2').onclick = api.quit;
   $('again').onclick = api.rematch;
   $('privacyOpen').onclick = () => { $('privacy').hidden = false; };
+  $('adsOptions').onclick = () => ads.privacyForm();
   $('privacyClose').onclick = () => { $('privacy').hidden = true; };
   // em telas baixas as opções começam fechadas, para o botão JOGAR aparecer sem rolar
   if (matchMedia('(max-height: 600px)').matches) $('optMore').open = $('mpBox').open = false; // celular deitado: menu cabe na tela

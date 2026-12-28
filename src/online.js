@@ -69,7 +69,7 @@ export const online = {
   options(o) { return online.isHost ? { ...o, allies: size - 1, enemies: size } : o; },
   matchStarted() {
     if (!online.isHost) return;
-    for (const c of conns) c.actor = null;
+    for (const c of conns) { c.actor = null; c.seen = performance.now(); }
     for (const c of conns) give(c);
     for (const c of conns) if (c.actor != null) c.send(startMessage(c));
   },
@@ -130,10 +130,11 @@ function heartbeat() {
       toHost({ t: 'ping' });
       const quiet = now - heard;
       $('netwait').hidden = !(api.game.running && quiet > 4000);
-      if (quiet > 45000) lost('A conexão com o anfitrião caiu.');
+      // na tela final a folga é maior: o outro aparelho pode estar mostrando um anúncio
+      if (quiet > (api.game.phase === 'over' ? 180000 : 45000)) lost('A conexão com o anfitrião caiu.');
     } else if (room) {
       room.broadcast({ t: 'ping' });
-      for (const c of [...conns]) if (now - c.seen > 30000) { c.close(); removeGuest(c); }
+      for (const c of [...conns]) if (now - c.seen > (api.game.phase === 'over' ? 180000 : 30000)) { c.close(); removeGuest(c); }
     }
   }, 2000);
 }
